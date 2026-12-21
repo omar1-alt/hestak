@@ -1,0 +1,20 @@
+name = "centers-platform"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+PAY_NUMBER = "01007968078"
+ADMIN_PHONE = "PUT_YOUR_LOGIN_PHONE"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "centers-db"
+database_id = "PUT_YOUR_D1_ID_HERE"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "centers-files"

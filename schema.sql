@@ -1,0 +1,10 @@
+CREATE TABLE users(id TEXT PRIMARY KEY, role TEXT NOT NULL CHECK(role IN('center','teacher','student')), name TEXT NOT NULL, phone TEXT UNIQUE NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL, plan TEXT NOT NULL DEFAULT 'free', plan_until INTEGER, year TEXT, parent_phone TEXT);
+CREATE TABLE teachers(id TEXT PRIMARY KEY, user_id TEXT UNIQUE, center_id TEXT, name TEXT NOT NULL, subject TEXT, code TEXT UNIQUE, join_code TEXT UNIQUE);
+CREATE TABLE enrollments(student_id TEXT, teacher_id TEXT, PRIMARY KEY(student_id,teacher_id));
+CREATE TABLE attendance(teacher_id TEXT, student_id TEXT, day TEXT, present INTEGER, PRIMARY KEY(teacher_id,student_id,day));
+CREATE TABLE payments(teacher_id TEXT, student_id TEXT, month TEXT, paid INTEGER, PRIMARY KEY(teacher_id,student_id,month));
+CREATE TABLE files(id TEXT PRIMARY KEY, teacher_id TEXT NOT NULL, name TEXT NOT NULL, key TEXT NOT NULL, created INTEGER);
+CREATE TABLE payreqs(id TEXT PRIMARY KEY, user_id TEXT NOT NULL, plan TEXT NOT NULL, ref TEXT, status TEXT NOT NULL, created INTEGER);
+CREATE TABLE cgroups(id TEXT PRIMARY KEY, teacher_id TEXT NOT NULL, name TEXT NOT NULL, link TEXT);
+CREATE TABLE cmembers(group_id TEXT, student_id TEXT, PRIMARY KEY(group_id,student_id));
+CREATE TABLE join_requests(student_id TEXT, teacher_id TEXT, created INTEGER, PRIMARY KEY(student_id,teacher_id));
