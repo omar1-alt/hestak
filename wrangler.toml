@@ -1,0 +1,16 @@
+name = "centers-db"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+ADMIN_PHONE = "01007968078"
+PAY_NUMBER = "01007968078"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "centers-db"
+database_id = "0eb19529-3834-4b21-b10d-3fb29bc2c400"
