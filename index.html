@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حصتك</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14213d;--mut:#5b6680;--line:#d5dce6;--acc:#f2b705;--ok:#1f8a4c;--bad:#c0392b;--sel:#14213d;--selink:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10151f;--card:#1a2232;--ink:#e8edf6;--mut:#9aa6bf;--line:#2c3750;--sel:#f2b705;--selink:#14213d;--ok:#4cc27f;--bad:#ff7b6b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:16px}h1{font-size:1.5rem;font-weight:800;margin:4px 0}h2{font-size:1.1rem;margin:0 0 10px}
+.role{background:var(--acc);color:#14213d;padding:2px 10px;border-radius:12px;font-weight:600;font-size:.85rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin:8px 0}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+nav button.on{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;flex:1 1 130px}
+button.b{font:inherit;border:0;border-radius:8px;padding:8px 14px;background:var(--acc);color:#14213d;font-weight:600;cursor:pointer}
+button.g,a.g{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}.item:first-of-type{border-top:0}
+.mut{color:var(--mut);font-size:.9rem}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--acc)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.plan{border:2px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}.plan.cur{border-color:var(--acc)}.plan .pr{font-size:1.4rem;font-weight:800}
+.plan ul{padding:0 18px 0 0;margin:8px 0;font-size:.92rem}
+.msg{background:var(--acc);color:#14213d;padding:10px 12px;border-radius:8px;margin-bottom:12px;font-weight:600}
+code{background:var(--bg);padding:2px 8px;border-radius:6px;font-weight:700;letter-spacing:1px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>حصتك</h1><div id="who"></div><div id="msg"></div><nav id="nav"></nav><div id="view"></div><datalist id="sjl"><option value="عربي"><option value="إنجليزي"><option value="رياضيات"><option value="علوم"><option value="دراسات اجتماعية"><option value="فيزياء"><option value="كيمياء"><option value="أحياء"><option value="تاريخ"><option value="جغرافيا"><option value="فلسفة ومنطق"><option value="علم نفس واجتماع"><option value="فرنساوي"><option value="ألماني"><option value="حاسب آلي"><option value="تربية دينية"></datalist>
+</div>
+<script>
+const YEARS=['رابعة ابتدائي','خامسة ابتدائي','سادسة ابتدائي','أولى إعدادي','تانية إعدادي','تالتة إعدادي','أولى ثانوي','تانية ثانوي','تالتة ثانوي'];
+const PL={free:['مجانية',0,4,20],basic:['أساسية',149,15,100],pro:['احترافية',349,40,400],max:['سنتر كبير',699,1e9,1e9]};
+const $=i=>document.getElementById(i),lim=n=>n>=1e9?'بلا حد':n;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sel='',tok=localStorage.getItem('tok'),U=null,D={},tab='',day=new Date().toISOString().slice(0,10),mode='login';
+const say=t=>$('msg').innerHTML=t?'<div class="msg">'+esc(t)+'</div>':'';
+async function api(p,o={}){const h={};if(tok)h.authorization='Bearer '+tok;let b=o.body;if(o.json){h['content-type']='application/json';b=JSON.stringify(o.json)}
+ const r=await fetch('/api/'+p,{method:o.method||(b?'POST':'GET'),headers:h,body:b});
+ if(r.status===401&&tok){out();throw new Error('سجّل دخول تاني.')}
+ if(!(r.headers.get('content-type')||'').includes('json')){if(!r.ok)throw new Error(r.status===404?'السيرفر مش متاح على الرابط ده. افتح الرابط الرسمي للمنصة.':'السيرفر رجّع خطأ ('+r.status+'). غالبًا إعداد ناقص أو ضغط على المعالج. ابعت صورة الرسالة.');return r}const j=await r.json();if(!r.ok)throw new Error(j.error||'خطأ');return j}
+const run=async f=>{try{say('');await f();await load()}catch(e){say(e.message)}};
+function out(){tok=null;U=null;tab='';localStorage.removeItem('tok');draw()}
+async function load(){if(tok==='undefined'||tok==='null'){tok=null;localStorage.removeItem('tok')}if(!tok)return draw();try{U=await api('me');D=await api(U.role+(U.role==='teacher'?'?day='+day:''))}catch(e){say(e.message);U=null}draw()}
+const TABS={center:[['teachers','المدرسين'],['students','الطلاب والمدفوعات'],['plans','الباقات']],teacher:[['mine','طلابي والحضور'],['join','الانضمام'],['groups','المجموعات'],['upload','رفع ملفات'],['rep','تقارير ولي الأمر'],['plans','الباقة']],student:[['my','مدرسيني وملفاتي'],['att','حضوري ومصروفاتي']]};
+const NM={center:'حساب السنتر',teacher:'حساب مدرس',student:'حساب طالب'};
+function draw(){
+ if(!tok||!U){$('who').innerHTML='';$('nav').innerHTML='';$('view').innerHTML=V.auth();return}
+ const t=TABS[U.role];if(!t.some(x=>x[0]===tab))tab=t[0][0];
+ $('who').innerHTML='<span class="role">'+NM[U.role]+'</span> <span class="mut">'+esc(U.name)+'</span> <button class="g" onclick="out()">خروج</button>';
+ $('nav').innerHTML=t.map(x=>'<button class="'+(tab===x[0]?'on':'')+'" onclick="tab=\''+x[0]+'\';say(\'\');draw()">'+x[1]+(x[0]==='join'&&D.requests&&D.requests.length?' ('+D.requests.length+')':'')+'</button>').join('');
+ $('view').innerHTML=V[tab]();
+}
+const payBtn=(sid,tid,ok)=>'<span><span class="'+(ok?'ok':'bad')+'">'+(ok?'دفع':'لسه')+'</span> <button class="g" onclick="pay(\''+sid+'\',\''+tid+'\','+(ok?0:1)+')">تغيير</button></span>';
+const bar=(v,m)=>'<div class="bar"><i style="width:'+(m>=1e9?0:Math.min(100,v/m*100))+'%"></i></div>';
+const V={
+auth(){const s=mode==='signup';
+ return '<div class="card"><h2>'+(s?'حساب جديد':'تسجيل الدخول')+'</h2>'
+ +(s?'<div class="row"><select id="r" onchange="draw2()"><option value="student">طالب</option><option value="teacher">مدرس</option><option value="center">سنتر</option></select><input id="n" placeholder="الاسم"></div>':'')
+ +'<div class="row"><input id="p" inputmode="tel" placeholder="رقم الموبايل"><input id="w" type="password" placeholder="الباسورد (6 حروف على الأقل)"></div>'
+ +(s?'<div class="row" id="ex"></div>':'')
+ +'<div class="row"><button class="b" onclick="auth()">'+(s?'سجّل':'دخول')+'</button><button class="g" onclick="mode=\''+(s?'login':'signup')+'\';draw()">'+(s?'عندي حساب':'حساب جديد')+'</button></div></div>'},
+teachers(){return '<div class="card"><h2>إضافة مدرس</h2><div class="row"><input id="tn" placeholder="اسم المدرس"><input id="ts" list="sjl" placeholder="المادة"><button class="b" onclick="run(()=>api(\'teachers\',{json:{name:$(\'tn\').value.trim(),subject:$(\'ts\').value.trim()}}))">إضافة</button></div><div class="row"><input id="lk" placeholder="أو كود ربط مدرس مسجّل بحسابه"><button class="g" onclick="run(()=>api(\'teachers/link\',{json:{code:$(\'lk\').value.trim()}}))">ربط</button></div></div>'
+ +'<div class="card"><h2>المدرسين ('+D.teachers.length+')</h2>'+(D.teachers.map(t=>'<div class="item"><span>'+esc(t.name)+' <span class="mut">'+esc(t.subject)+'</span><br>'+(t.user_id?'<span class="ok">سجّل دخوله</span>':'<span class="mut">كود الدخول:</span> <code>'+esc(t.code)+'</code>')+'</span><button class="g" onclick="if(confirm(\'حذف المدرس؟\'))run(()=>api(\'teachers/'+t.id+'\',{method:\'DELETE\'}))">حذف</button></div>').join('')||'<p class="mut">ضيف أول مدرس وابعت له الكود.</p>')+'</div>'},
+students(){return '<div class="card"><h2>الطلاب ('+D.usage.s+'/'+lim(PL[D.plan][3])+')</h2>'+(D.students.map(s=>'<div class="item"><span>'+esc(s.name)+' <span class="mut">'+esc(s.year)+'</span></span></div>'+s.enr.map(e=>'<div class="item mut"><span>'+esc(e.tname)+'</span>'+payBtn(s.id,e.tid,e.paid)+'</div>').join('')).join('')||'<p class="mut">لسه مفيش طلاب مشتركين.</p>')+'</div>'},
+plans(){const u=D.usage||{s:D.students.length,t:0,y:0},c=D.plan;
+ return (D.usage?'<div class="card"><div class="mut">إجمالي الطلاب '+u.s+' من '+lim(PL[c][3])+'</div>'+bar(u.s,PL[c][3])+'<div class="mut">أكبر عدد طلاب في صف عند مدرس: '+u.g+' من '+lim(PL[c][2])+'</div>'+bar(u.g,PL[c][2])+'</div>':'')
+ +(D.teacher&&D.teacher.center_id?'<div class="card"><p>باقتك من باقة السنتر.</p></div>':'<div class="plans">'+Object.keys(PL).map(k=>{const p=PL[k];return '<div class="plan'+(c===k?' cur':'')+'"><b>'+p[0]+'</b><div class="pr">'+(p[1]?p[1]+' ج/شهر':'مجانًا')+'</div><ul><li>'+(p[2]>=1e9?'طلاب بلا حد في كل صف':'لحد '+p[2]+' طلاب في كل صف لكل مدرس')+'</li><li>'+(p[3]>=1e9?'إجمالي طلاب بلا حد':'إجمالي لحد '+p[3]+' طالب')+'</li><li>مدرسين بلا حد</li><li>كل الصفوف من رابعة ابتدائي لتالتة ثانوي</li><li>'+(k==='free'?'بدون تقارير':'تقارير ولي الأمر')+'</li></ul>'+(c===k?'<span class="ok">باقتك الحالية</span>':k==='free'?'<button class="g" onclick="run(()=>api(\'plan\',{json:{plan:\'free\'}}))">رجوع للمجانية</button>':'<button class="b" onclick="sel=\''+k+'\';draw()">اشترك</button>')+'</div>'}).join('')+'</div>'+payCard())},
+mine(){return '<div class="card"><h2>حضور يوم</h2><input type="date" value="'+day+'" onchange="day=this.value;load()">'+(D.students.map(s=>'<label class="item"><span>'+esc(s.name)+'</span><input type="checkbox" style="flex:none;width:22px;height:22px" '+(s.present?'checked':'')+' onchange="run(()=>api(\'attendance\',{json:{day:day,student_id:\''+s.id+'\',present:this.checked}}))"></label>').join('')||'<p class="mut">لسه مفيش طلاب مشتركين معاك.</p>')+'</div>'
+ +'<div class="card"><h2>مصروفات الشهر</h2>'+D.students.map(s=>'<div class="item"><span>'+esc(s.name)+'</span>'+payBtn(s.id,D.teacher.id,s.paid)+'</div>').join('')+'</div>'},
+upload(){return '<div class="card"><h2>رفع PDF لطلابك</h2><div class="row"><input type="file" id="ff" accept="application/pdf"><button class="b" onclick="upl()">رفع</button></div><p class="mut">الملف بيوصل للطلاب المشتركين معاك بس.</p></div><div class="card"><h2>ملفاتك</h2>'+(D.files.map(f=>'<div class="item"><a href="#" onclick="openF(\''+f.id+'\');return false">'+esc(f.name)+'</a><button class="g" onclick="run(()=>api(\'files/'+f.id+'\',{method:\'DELETE\'}))">حذف</button></div>').join('')||'<p class="mut">مفيش ملفات لسه.</p>')+'</div>'},
+rep(){if(D.plan==='free')return '<div class="card"><p>تقارير ولي الأمر متاحة من الباقة الأساسية.</p><button class="b" onclick="tab=\'plans\';draw()">الباقات</button></div>';
+ const m=day.slice(0,7);return '<div class="card"><h2>تقارير الشهر</h2>'+D.students.map(s=>{const txt='تقرير الشهر للطالب '+s.name+': حضر '+s.n+' من '+D.sessions+' حصة، والمصروفات '+(s.paid?'مدفوعة':'لسه متدفعتش')+'.';let ph=String(s.parent_phone||'').replace(/\D/g,'');if(ph[0]==='0')ph='2'+ph;
+ return '<div class="item"><span>'+esc(s.name)+' <span class="mut">'+s.n+'/'+D.sessions+'</span></span><a class="g" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent(txt)+'">ابعت واتساب</a></div>'}).join('')+'</div>'},
+my(){return joinCards()
+ +'<div class="card"><h2>ملفاتي</h2>'+(D.files.map(f=>'<div class="item"><a href="#" onclick="openF(\''+f.id+'\');return false">'+esc(f.name)+'</a><span class="mut">'+esc((D.mine.find(t=>t.id===f.tid)||{}).name)+'</span></div>').join('')||'<p class="mut">اشترك مع مدرس وهتلاقي ملفاته هنا.</p>')+'</div>'},
+att(){return D.mine.map(t=>'<div class="card"><h2>'+esc(t.name)+' <span class="mut">'+esc(t.subject)+'</span></h2><p>حضرت '+t.n+' من '+t.sessions+' حصة الشهر ده</p><p>المصروفات: '+(t.paid?'<span class="ok">مدفوعة</span>':'<span class="bad">لسه</span>')+'</p></div>').join('')||'<div class="card"><p class="mut">اشترك مع مدرس الأول.</p></div>'}
+};
+function payCard(){if(U.pending)return '<div class="card"><p>طلب اشتراك باقة '+PL[U.pending][0]+' لسه بيتراجع. هتتفعل بعد التأكد من التحويل.</p></div>';if(!sel)return '';
+ const p=PL[sel];return '<div class="card"><h2>الاشتراك في باقة '+p[0]+'</h2><p>حوّل <b>'+p[1]+' جنيه</b> على فودافون كاش رقم <code>'+esc(U.pay)+'</code>، وبعدين اكتب رقم الموبايل اللي حوّلت منه أو رقم العملية واضغط إرسال. الباقة بتتفعل بعد مراجعة التحويل وبتفضل 30 يوم.</p><div class="row"><input id="rf" placeholder="رقم موبايلك أو رقم العملية"><button class="b" onclick="run(()=>api(\'payreq\',{json:{plan:sel,ref:$(\'rf\').value.trim()}}).then(()=>{sel=\'\'}))">إرسال</button></div></div>'}
+const waLink=(ph,txt)=>{ph=String(ph||'').replace(/\D/g,'');if(ph[0]==='0')ph='2'+ph;return 'https://wa.me/'+ph+'?text='+encodeURIComponent(txt)};
+function absCard(){
+ if(D.plan==='free')return '<div class="card"><h2>إبلاغ الغياب</h2><p class="mut">إبلاغ أولياء الأمور بالغياب متاح من الباقة الأساسية.</p><button class="g" onclick="tab=\'plans\';draw()">الباقات</button></div>';
+ const ab=D.students.filter(s=>!s.present);
+ return '<div class="card"><h2>إبلاغ الغياب ('+esc(day)+')</h2>'+(ab.length?ab.map(s=>{const txt='ولي الأمر الكريم، نحيطكم علمًا بأن الطالب '+s.name+' غاب عن حصة '+(D.teacher.subject||'')+' مع '+D.teacher.name+' يوم '+day+'. برجاء المتابعة.';
+  return '<div class="item"><span>'+esc(s.name)+'</span>'+(s.parent_phone?'<a class="g" target="_blank" rel="noopener" href="'+waLink(s.parent_phone,txt)+'">ابعت واتساب</a>':'<span class="mut">مفيش رقم ولي أمر</span>')+'</div>'}).join(''):'<p class="mut">مفيش غياب في اليوم ده.</p>')+grpBlock()+'<p class="mut">سجّل الحضور الأول. أي طالب مش متعلّم جنبه صح بيتعتبر غايب.</p></div>'}
+let eg={};
+function joinCards(){const by={};(D.avail||[]).forEach(t=>{const k=(t.subject||'').trim()||'مواد أخرى';(by[k]=by[k]||[]).push(t)});
+ return '<div class="card"><h2>انضم بكود المدرس</h2><div class="row"><input id="jc" placeholder="كود المدرس"><button class="b" onclick="run(()=>api(\'join\',{json:{code:$(\'jc\').value.trim()}}).then(r=>say(\'اتبعت طلبك للمدرس \'+r.teacher+\'. هيظهر لك بعد ما يوافق.\')))">انضم</button></div></div>'
+ +((D.pending||[]).length?'<div class="card"><h2>في انتظار موافقة المدرس</h2>'+D.pending.map(t=>'<div class="item"><span>'+esc(t.name)+' <span class="mut">'+esc(t.subject)+'</span></span></div>').join('')+'</div>':'')
+ +'<div class="card"><h2>المدرسين حسب المادة</h2>'+(Object.keys(by).map(k=>'<details style="padding:6px 0;border-top:1px solid var(--line)"><summary style="cursor:pointer;font-weight:600">'+esc(k)+' <span class="mut">('+by[k].length+')</span></summary>'+by[k].map(t=>'<div class="item"><span>'+esc(t.name)+'</span><button class="g" onclick="run(()=>api(\'enroll\',{json:{teacher_id:\''+t.id+'\'}}).then(r=>say(\'اتبعت طلبك للمدرس \'+r.teacher+\'.\')))">اطلب الانضمام</button></div>').join('')+'</details>').join('')||'<p class="mut">مفيش مدرسين متاحين دلوقتي.</p>')+'</div>'}
+V.join=()=>{const t=D.teacher,R=D.requests||[];
+ return '<div class="card"><h2>كود الانضمام بتاعك</h2><p><code>'+esc(t.join_code)+'</code></p><p class="mut">اديه لطلابك في الحصة أو في جروب الواتس. الطالب يسجّل حساب ويكتب الكود، وطلبه بيظهر عندك هنا.</p><a class="g" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('سجّل في حصتك واكتب كود الانضمام '+t.join_code+' عشان تنضم لمجموعتي.')+'">ابعت الكود على واتساب</a>'+(t.code?'<p class="mut">كود ربطك بسنتر (ادّيه لمسؤول السنتر بس): <code>'+esc(t.code)+'</code></p>':'')+'</div>'
+ +'<div class="card"><h2>طلبات الانضمام ('+R.length+')</h2>'+(R.map(r=>'<div class="item"><span>'+esc(r.name)+' <span class="mut">'+esc(r.year)+'</span></span><span><button class="b" onclick="dec2(\''+r.id+'\',1)">قبول</button> <button class="g" onclick="dec2(\''+r.id+'\',0)">رفض</button></span></div>').join('')||'<p class="mut">مفيش طلبات منتظرة.</p>')+'</div>'
+ +'<div class="card"><h2>إضافة طالب برقم موبايله</h2><div class="row"><input id="ap" inputmode="tel" placeholder="رقم الطالب اللي سجّل بيه"><button class="b" onclick="run(()=>api(\'addstudent\',{json:{phone:$(\'ap\').value.trim()}}))">إضافة</button></div><p class="mut">لو الطالب عنده حساب بيتضاف على طول. ولو مالوش، ابعتله الكود وخليه يسجّل.</p></div>'};
+const dec2=(id,ok)=>run(()=>api('requests/decide',{json:{student_id:id,ok:!!ok}}));
+const grpTxt=(g,ab)=>'ولي الأمر الكريم، الطلاب الغايبين عن حصة '+(D.teacher.subject||'')+' مع '+D.teacher.name+' يوم '+day+' (مجموعة '+g.name+'):\n'+ab.map((s,i)=>(i+1)+'. '+s.name).join('\n');
+function cpG(gid){const g=D.groups.find(x=>x.id===gid),ab=D.students.filter(s=>g.members.includes(s.id)&&!s.present);
+ if(navigator.clipboard){navigator.clipboard.writeText(grpTxt(g,ab)).catch(()=>{});say('الرسالة اتنسخت. الصقها في الجروب وادوس إرسال.')}else say('النسخ مش متاح هنا. استخدم زر "اختار الجروب" بدل كده.')}
+function grpBlock(){const gs=(D.groups||[]).filter(g=>g.members.length);if(!gs.length)return '';
+ return '<h2 style="margin-top:14px">للمجموعات (رسالة واحدة في الجروب)</h2>'+gs.map(g=>{const ab=D.students.filter(s=>g.members.includes(s.id)&&!s.present);
+  if(!ab.length)return '<div class="item"><span>'+esc(g.name)+'</span><span class="ok">كلهم حاضرين</span></div>';
+  return '<div class="item"><span>'+esc(g.name)+' <span class="mut">'+ab.length+' غايب</span></span><span>'+(g.link?'<a class="g" target="_blank" rel="noopener" href="'+esc(g.link)+'" onclick="cpG(\''+g.id+'\')">انسخ وافتح الجروب</a> ':'')+'<a class="g" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(grpTxt(g,ab))+'">اختار الجروب</a></span></div>'}).join('')}
+V.groups=()=>{const g=eg,GS=D.groups||[];
+ return '<div class="card"><h2>'+(g.id?'تعديل مجموعة':'مجموعة جديدة')+'</h2><div class="row"><input id="gn" placeholder="اسم المجموعة (مثلًا تالتة ثانوي سبت وثلاثاء)" value="'+esc(g.name||'')+'"></div><div class="row"><input id="gl" placeholder="لينك جروب الواتساب (اختياري)" value="'+esc(g.link||'')+'"></div><p class="mut">الطلاب في المجموعة:</p>'
+ +(D.students.map(s=>'<label class="item"><span>'+esc(s.name)+' <span class="mut">'+esc(s.year)+'</span></span><input type="checkbox" class="gm" style="flex:none;width:22px;height:22px" value="'+s.id+'" '+((g.members||[]).includes(s.id)?'checked':'')+'></label>').join('')||'<p class="mut">لسه مفيش طلاب مشتركين معاك.</p>')
+ +'<div class="row"><button class="b" onclick="saveG()">حفظ</button>'+(g.id?'<button class="g" onclick="eg={};draw()">إلغاء</button>':'')+'</div></div><div class="card"><h2>مجموعاتك</h2>'
+ +(GS.map(x=>'<div class="item"><span>'+esc(x.name)+' <span class="mut">'+x.members.length+' طالب'+(x.link?' - مربوطة بجروب':'')+'</span></span><span><button class="g" onclick="eg=D.groups.find(y=>y.id===\''+x.id+'\');draw()">تعديل</button> <button class="g" onclick="if(confirm(\'حذف المجموعة؟\'))run(()=>api(\'groups/'+x.id+'\',{method:\'DELETE\'}))">حذف</button></span></div>').join('')||'<p class="mut">لسه مفيش مجموعات.</p>')+'</div>'};
+function saveG(){const ms=[...document.querySelectorAll('.gm:checked')].map(c=>c.value);run(async()=>{await api('groups',{json:{id:eg.id,name:$('gn').value,link:$('gl').value,members:ms}});eg={}})}
+{const _m=V.mine;V.mine=()=>_m()+absCard()}
+
+function draw2(){const r=$('r').value;$('ex').innerHTML=r==='student'?'<select id="y">'+YEARS.map(y=>'<option>'+y+'</option>').join('')+'</select><input id="pp" inputmode="tel" placeholder="موبايل ولي الأمر">':r==='teacher'?'<input id="c" placeholder="كود السنتر (لو تابع لسنتر)"><input id="sj" list="sjl" placeholder="المادة">':''}
+async function auth(){try{say('');const g=i=>$(i)?$(i).value.trim():'';const s=mode==='signup';
+ const j=s?{role:g('r'),name:g('n'),phone:g('p'),password:$('w').value,year:g('y'),parent_phone:g('pp'),code:g('c'),subject:g('sj')}:{phone:g('p'),password:$('w').value};
+ const r=await api(s?'signup':'login',{json:j});if(!r||!r.token)throw new Error('تعذر الدخول. حاول تاني.');tok=r.token;localStorage.setItem('tok',tok);await load()}catch(e){say(e.message)}}
+const pay=(sid,tid,v)=>run(()=>api('pay',{json:{student_id:sid,teacher_id:tid,paid:!!v}}));
+function upl(){const f=$('ff').files[0];if(!f)return say('اختار ملف PDF.');run(()=>{const fd=new FormData();fd.append('file',f);return api('files',{body:fd})})}
+async function openF(id){try{const r=await api('files/'+id);const b=await r.blob();window.open(URL.createObjectURL(b),'_blank')}catch(e){say(e.message)}}
+load().then(()=>{if($('r'))draw2()});
+const _d=draw;draw=function(){_d();if($('r'))draw2()};
+</script></body></html>
