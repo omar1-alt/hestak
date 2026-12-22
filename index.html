@@ -1,125 +1,98 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<title>حصتك</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>center</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f6;--card:#fff;--ink:#14213d;--mut:#5b6680;--line:#d5dce6;--acc:#f2b705;--ok:#1f8a4c;--bad:#c0392b;--sel:#14213d;--selink:#fff}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10151f;--card:#1a2232;--ink:#e8edf6;--mut:#9aa6bf;--line:#2c3750;--sel:#f2b705;--selink:#14213d;--ok:#4cc27f;--bad:#ff7b6b}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.6}
-.wrap{max-width:760px;margin:0 auto;padding:16px}h1{font-size:1.5rem;font-weight:800;margin:4px 0}h2{font-size:1.1rem;margin:0 0 10px}
-.role{background:var(--acc);color:#14213d;padding:2px 10px;border-radius:12px;font-weight:600;font-size:.85rem}
-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin:8px 0}
-nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
-nav button.on{background:var(--sel);color:var(--selink);border-color:var(--sel)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
-input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;flex:1 1 130px}
-button.b{font:inherit;border:0;border-radius:8px;padding:8px 14px;background:var(--acc);color:#14213d;font-weight:600;cursor:pointer}
-button.g,a.g{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
-.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}.item:first-of-type{border-top:0}
-.mut{color:var(--mut);font-size:.9rem}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
-.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--acc)}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-.plan{border:2px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}.plan.cur{border-color:var(--acc)}.plan .pr{font-size:1.4rem;font-weight:800}
-.plan ul{padding:0 18px 0 0;margin:8px 0;font-size:.92rem}
-.msg{background:var(--acc);color:#14213d;padding:10px 12px;border-radius:8px;margin-bottom:12px;font-weight:600}
-code{background:var(--bg);padding:2px 8px;border-radius:6px;font-weight:700;letter-spacing:1px}
-</style>
-</head>
-<body><div class="wrap">
-<h1>حصتك</h1><div id="who"></div><div id="msg"></div><nav id="nav"></nav><div id="view"></div><datalist id="sjl"><option value="عربي"><option value="إنجليزي"><option value="رياضيات"><option value="علوم"><option value="دراسات اجتماعية"><option value="فيزياء"><option value="كيمياء"><option value="أحياء"><option value="تاريخ"><option value="جغرافيا"><option value="فلسفة ومنطق"><option value="علم نفس واجتماع"><option value="فرنساوي"><option value="ألماني"><option value="حاسب آلي"><option value="تربية دينية"></datalist>
-</div>
+:root{color-scheme:dark}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#17306b,#0a1230 45%,#04060d) fixed;color:#eef2ff;font:16px Cairo,sans-serif}
+header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #23376f}header b{font-size:22px}
+main{max-width:520px;margin:auto;padding:14px}h3{margin:22px 0 8px;color:#9db8ff}
+input,select,button{font:inherit;padding:11px 14px;border:1px solid #2b407c;border-radius:12px;margin:5px 0;box-sizing:border-box;background:#0b1330;color:#eef2ff}
+input:focus,select:focus,button:focus-visible{outline:2px solid #7ea2ff}
+.w{width:100%}button,.b{background:linear-gradient(135deg,#2f5bea,#1d2f7a);color:#fff;font-weight:700;cursor:pointer;border:0}
+.b{display:inline-block;padding:7px 12px;border-radius:10px;text-decoration:none;margin:4px}
+.r{background:#0d1636;border:1px solid #23376f;border-radius:14px;padding:12px;margin:10px 0}.m{display:inline-block;margin-left:10px;white-space:nowrap}
+input[type=checkbox]{width:22px;height:22px;vertical-align:middle;accent-color:#3d6bff}
+#hero{text-align:center;padding-top:10px}#hero svg{width:190px}#hero h1{margin:6px 0 0;font-size:26px}#hero p{margin:4px;color:#a9b6dd}
+nav{display:flex;gap:6px;justify-content:center;padding:8px}nav button{padding:6px 14px;background:#0d1636;border:1px solid #23376f}nav .on{background:#2f5bea}
+[hidden]{display:none!important}
+</style><header><b>منصة center</b><span id="out"></span></header><nav id="nav"></nav><div id="hero" hidden><svg viewBox="0 0 200 250" role="img" aria-label="طالب واقف">
+<ellipse cx="100" cy="236" rx="62" ry="9" fill="#2f5bea" opacity=".35"/>
+<rect x="54" y="90" width="34" height="68" rx="15" fill="#f0a63a"/>
+<path d="M80 160h20l-4 68H80zM102 160h20l2 68h-16z" fill="#27365f"/>
+<path d="M76 224h22v12H70q0-10 6-12zM106 224h20q10 2 10 12h-30z" fill="#eef2ff"/>
+<rect x="72" y="84" width="58" height="82" rx="20" fill="#3d6bff"/>
+<path d="M82 90v55" stroke="#f0a63a" stroke-width="7"/>
+<path d="M124 100q20 28-4 42" fill="none" stroke="#2f55d0" stroke-width="15" stroke-linecap="round"/>
+<g transform="rotate(-8 110 138)"><rect x="92" y="122" width="38" height="28" rx="3" fill="#eef2ff"/><path d="M92 131h38" stroke="#7ea2ff" stroke-width="3"/></g>
+<circle cx="118" cy="142" r="7" fill="#d99a72"/>
+<rect x="93" y="70" width="16" height="18" fill="#d99a72"/><circle cx="101" cy="54" r="25" fill="#e3a77e"/>
+<path d="M76 56q-4-32 26-32t25 24q-18 2-30-10-6 14-21 18z" fill="#171a2b"/>
+<circle cx="94" cy="56" r="2.5" fill="#171a2b"/><circle cx="111" cy="56" r="2.5" fill="#171a2b"/><path d="M95 66q7 6 14 0" fill="none" stroke="#171a2b" stroke-width="2.5" stroke-linecap="round"/>
+</svg><h1>مذاكرتك متظبطة</h1><p>الحضور والمصاريف وملفات مدرسك في مكان واحد</p></div><main id="app"></main>
 <script>
-const YEARS=['رابعة ابتدائي','خامسة ابتدائي','سادسة ابتدائي','أولى إعدادي','تانية إعدادي','تالتة إعدادي','أولى ثانوي','تانية ثانوي','تالتة ثانوي'];
-const PL={free:['مجانية',0,4,20],basic:['أساسية',149,15,100],pro:['احترافية',349,40,400],max:['سنتر كبير',699,1e9,1e9]};
-const $=i=>document.getElementById(i),lim=n=>n>=1e9?'بلا حد':n;
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let sel='',tok=localStorage.getItem('tok'),U=null,D={},tab='',day=new Date().toISOString().slice(0,10),mode='login';
-const say=t=>$('msg').innerHTML=t?'<div class="msg">'+esc(t)+'</div>':'';
-async function api(p,o={}){const h={};if(tok)h.authorization='Bearer '+tok;let b=o.body;if(o.json){h['content-type']='application/json';b=JSON.stringify(o.json)}
- const r=await fetch('/api/'+p,{method:o.method||(b?'POST':'GET'),headers:h,body:b});
- if(r.status===401&&tok){out();throw new Error('سجّل دخول تاني.')}
- if(!(r.headers.get('content-type')||'').includes('json')){if(!r.ok)throw new Error(r.status===404?'السيرفر مش متاح على الرابط ده. افتح الرابط الرسمي للمنصة.':'السيرفر رجّع خطأ ('+r.status+'). غالبًا إعداد ناقص أو ضغط على المعالج. ابعت صورة الرسالة.');return r}const j=await r.json();if(!r.ok)throw new Error(j.error||'خطأ');return j}
-const run=async f=>{try{say('');await f();await load()}catch(e){say(e.message)}};
-function out(){tok=null;U=null;tab='';localStorage.removeItem('tok');draw()}
-async function load(){if(tok==='undefined'||tok==='null'){tok=null;localStorage.removeItem('tok')}if(!tok)return draw();try{U=await api('me');D=await api(U.role+(U.role==='teacher'?'?day='+day:''))}catch(e){say(e.message);U=null}draw()}
-const TABS={center:[['teachers','المدرسين'],['students','الطلاب والمدفوعات'],['plans','الباقات']],teacher:[['mine','طلابي والحضور'],['join','الانضمام'],['groups','المجموعات'],['upload','رفع ملفات'],['rep','تقارير ولي الأمر'],['plans','الباقة']],student:[['my','مدرسيني وملفاتي'],['att','حضوري ومصروفاتي']]};
-const NM={center:'حساب السنتر',teacher:'حساب مدرس',student:'حساب طالب'};
-function draw(){
- if(!tok||!U){$('who').innerHTML='';$('nav').innerHTML='';$('view').innerHTML=V.auth();return}
- const t=TABS[U.role];if(!t.some(x=>x[0]===tab))tab=t[0][0];
- $('who').innerHTML='<span class="role">'+NM[U.role]+'</span> <span class="mut">'+esc(U.name)+'</span> <button class="g" onclick="out()">خروج</button>';
- $('nav').innerHTML=t.map(x=>'<button class="'+(tab===x[0]?'on':'')+'" onclick="tab=\''+x[0]+'\';say(\'\');draw()">'+x[1]+(x[0]==='join'&&D.requests&&D.requests.length?' ('+D.requests.length+')':'')+'</button>').join('');
- $('view').innerHTML=V[tab]();
-}
-const payBtn=(sid,tid,ok)=>'<span><span class="'+(ok?'ok':'bad')+'">'+(ok?'دفع':'لسه')+'</span> <button class="g" onclick="pay(\''+sid+'\',\''+tid+'\','+(ok?0:1)+')">تغيير</button></span>';
-const bar=(v,m)=>'<div class="bar"><i style="width:'+(m>=1e9?0:Math.min(100,v/m*100))+'%"></i></div>';
-const V={
-auth(){const s=mode==='signup';
- return '<div class="card"><h2>'+(s?'حساب جديد':'تسجيل الدخول')+'</h2>'
- +(s?'<div class="row"><select id="r" onchange="draw2()"><option value="student">طالب</option><option value="teacher">مدرس</option><option value="center">سنتر</option></select><input id="n" placeholder="الاسم"></div>':'')
- +'<div class="row"><input id="p" inputmode="tel" placeholder="رقم الموبايل"><input id="w" type="password" placeholder="الباسورد (6 حروف على الأقل)"></div>'
- +(s?'<div class="row" id="ex"></div>':'')
- +'<div class="row"><button class="b" onclick="auth()">'+(s?'سجّل':'دخول')+'</button><button class="g" onclick="mode=\''+(s?'login':'signup')+'\';draw()">'+(s?'عندي حساب':'حساب جديد')+'</button></div></div>'},
-teachers(){return '<div class="card"><h2>إضافة مدرس</h2><div class="row"><input id="tn" placeholder="اسم المدرس"><input id="ts" list="sjl" placeholder="المادة"><button class="b" onclick="run(()=>api(\'teachers\',{json:{name:$(\'tn\').value.trim(),subject:$(\'ts\').value.trim()}}))">إضافة</button></div><div class="row"><input id="lk" placeholder="أو كود ربط مدرس مسجّل بحسابه"><button class="g" onclick="run(()=>api(\'teachers/link\',{json:{code:$(\'lk\').value.trim()}}))">ربط</button></div></div>'
- +'<div class="card"><h2>المدرسين ('+D.teachers.length+')</h2>'+(D.teachers.map(t=>'<div class="item"><span>'+esc(t.name)+' <span class="mut">'+esc(t.subject)+'</span><br>'+(t.user_id?'<span class="ok">سجّل دخوله</span>':'<span class="mut">كود الدخول:</span> <code>'+esc(t.code)+'</code>')+'</span><button class="g" onclick="if(confirm(\'حذف المدرس؟\'))run(()=>api(\'teachers/'+t.id+'\',{method:\'DELETE\'}))">حذف</button></div>').join('')||'<p class="mut">ضيف أول مدرس وابعت له الكود.</p>')+'</div>'},
-students(){return '<div class="card"><h2>الطلاب ('+D.usage.s+'/'+lim(PL[D.plan][3])+')</h2>'+(D.students.map(s=>'<div class="item"><span>'+esc(s.name)+' <span class="mut">'+esc(s.year)+'</span></span></div>'+s.enr.map(e=>'<div class="item mut"><span>'+esc(e.tname)+'</span>'+payBtn(s.id,e.tid,e.paid)+'</div>').join('')).join('')||'<p class="mut">لسه مفيش طلاب مشتركين.</p>')+'</div>'},
-plans(){const u=D.usage||{s:D.students.length,t:0,y:0},c=D.plan;
- return (D.usage?'<div class="card"><div class="mut">إجمالي الطلاب '+u.s+' من '+lim(PL[c][3])+'</div>'+bar(u.s,PL[c][3])+'<div class="mut">أكبر عدد طلاب في صف عند مدرس: '+u.g+' من '+lim(PL[c][2])+'</div>'+bar(u.g,PL[c][2])+'</div>':'')
- +(D.teacher&&D.teacher.center_id?'<div class="card"><p>باقتك من باقة السنتر.</p></div>':'<div class="plans">'+Object.keys(PL).map(k=>{const p=PL[k];return '<div class="plan'+(c===k?' cur':'')+'"><b>'+p[0]+'</b><div class="pr">'+(p[1]?p[1]+' ج/شهر':'مجانًا')+'</div><ul><li>'+(p[2]>=1e9?'طلاب بلا حد في كل صف':'لحد '+p[2]+' طلاب في كل صف لكل مدرس')+'</li><li>'+(p[3]>=1e9?'إجمالي طلاب بلا حد':'إجمالي لحد '+p[3]+' طالب')+'</li><li>مدرسين بلا حد</li><li>كل الصفوف من رابعة ابتدائي لتالتة ثانوي</li><li>'+(k==='free'?'بدون تقارير':'تقارير ولي الأمر')+'</li></ul>'+(c===k?'<span class="ok">باقتك الحالية</span>':k==='free'?'<button class="g" onclick="run(()=>api(\'plan\',{json:{plan:\'free\'}}))">رجوع للمجانية</button>':'<button class="b" onclick="sel=\''+k+'\';draw()">اشترك</button>')+'</div>'}).join('')+'</div>'+payCard())},
-mine(){return '<div class="card"><h2>حضور يوم</h2><input type="date" value="'+day+'" onchange="day=this.value;load()">'+(D.students.map(s=>'<label class="item"><span>'+esc(s.name)+'</span><input type="checkbox" style="flex:none;width:22px;height:22px" '+(s.present?'checked':'')+' onchange="run(()=>api(\'attendance\',{json:{day:day,student_id:\''+s.id+'\',present:this.checked}}))"></label>').join('')||'<p class="mut">لسه مفيش طلاب مشتركين معاك.</p>')+'</div>'
- +'<div class="card"><h2>مصروفات الشهر</h2>'+D.students.map(s=>'<div class="item"><span>'+esc(s.name)+'</span>'+payBtn(s.id,D.teacher.id,s.paid)+'</div>').join('')+'</div>'},
-upload(){return '<div class="card"><h2>رفع PDF لطلابك</h2><div class="row"><input type="file" id="ff" accept="application/pdf"><button class="b" onclick="upl()">رفع</button></div><p class="mut">الملف بيوصل للطلاب المشتركين معاك بس.</p></div><div class="card"><h2>ملفاتك</h2>'+(D.files.map(f=>'<div class="item"><a href="#" onclick="openF(\''+f.id+'\');return false">'+esc(f.name)+'</a><button class="g" onclick="run(()=>api(\'files/'+f.id+'\',{method:\'DELETE\'}))">حذف</button></div>').join('')||'<p class="mut">مفيش ملفات لسه.</p>')+'</div>'},
-rep(){if(D.plan==='free')return '<div class="card"><p>تقارير ولي الأمر متاحة من الباقة الأساسية.</p><button class="b" onclick="tab=\'plans\';draw()">الباقات</button></div>';
- const m=day.slice(0,7);return '<div class="card"><h2>تقارير الشهر</h2>'+D.students.map(s=>{const txt='تقرير الشهر للطالب '+s.name+': حضر '+s.n+' من '+D.sessions+' حصة، والمصروفات '+(s.paid?'مدفوعة':'لسه متدفعتش')+'.';let ph=String(s.parent_phone||'').replace(/\D/g,'');if(ph[0]==='0')ph='2'+ph;
- return '<div class="item"><span>'+esc(s.name)+' <span class="mut">'+s.n+'/'+D.sessions+'</span></span><a class="g" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent(txt)+'">ابعت واتساب</a></div>'}).join('')+'</div>'},
-my(){return joinCards()
- +'<div class="card"><h2>ملفاتي</h2>'+(D.files.map(f=>'<div class="item"><a href="#" onclick="openF(\''+f.id+'\');return false">'+esc(f.name)+'</a><span class="mut">'+esc((D.mine.find(t=>t.id===f.tid)||{}).name)+'</span></div>').join('')||'<p class="mut">اشترك مع مدرس وهتلاقي ملفاته هنا.</p>')+'</div>'},
-att(){return D.mine.map(t=>'<div class="card"><h2>'+esc(t.name)+' <span class="mut">'+esc(t.subject)+'</span></h2><p>حضرت '+t.n+' من '+t.sessions+' حصة الشهر ده</p><p>المصروفات: '+(t.paid?'<span class="ok">مدفوعة</span>':'<span class="bad">لسه</span>')+'</p></div>').join('')||'<div class="card"><p class="mut">اشترك مع مدرس الأول.</p></div>'}
-};
-function payCard(){if(U.pending)return '<div class="card"><p>طلب اشتراك باقة '+PL[U.pending][0]+' لسه بيتراجع. هتتفعل بعد التأكد من التحويل.</p></div>';if(!sel)return '';
- const p=PL[sel];return '<div class="card"><h2>الاشتراك في باقة '+p[0]+'</h2><p>حوّل <b>'+p[1]+' جنيه</b> على فودافون كاش رقم <code>'+esc(U.pay)+'</code>، وبعدين اكتب رقم الموبايل اللي حوّلت منه أو رقم العملية واضغط إرسال. الباقة بتتفعل بعد مراجعة التحويل وبتفضل 30 يوم.</p><div class="row"><input id="rf" placeholder="رقم موبايلك أو رقم العملية"><button class="b" onclick="run(()=>api(\'payreq\',{json:{plan:sel,ref:$(\'rf\').value.trim()}}).then(()=>{sel=\'\'}))">إرسال</button></div></div>'}
-const waLink=(ph,txt)=>{ph=String(ph||'').replace(/\D/g,'');if(ph[0]==='0')ph='2'+ph;return 'https://wa.me/'+ph+'?text='+encodeURIComponent(txt)};
-function absCard(){
- if(D.plan==='free')return '<div class="card"><h2>إبلاغ الغياب</h2><p class="mut">إبلاغ أولياء الأمور بالغياب متاح من الباقة الأساسية.</p><button class="g" onclick="tab=\'plans\';draw()">الباقات</button></div>';
- const ab=D.students.filter(s=>!s.present);
- return '<div class="card"><h2>إبلاغ الغياب ('+esc(day)+')</h2>'+(ab.length?ab.map(s=>{const txt='ولي الأمر الكريم، نحيطكم علمًا بأن الطالب '+s.name+' غاب عن حصة '+(D.teacher.subject||'')+' مع '+D.teacher.name+' يوم '+day+'. برجاء المتابعة.';
-  return '<div class="item"><span>'+esc(s.name)+'</span>'+(s.parent_phone?'<a class="g" target="_blank" rel="noopener" href="'+waLink(s.parent_phone,txt)+'">ابعت واتساب</a>':'<span class="mut">مفيش رقم ولي أمر</span>')+'</div>'}).join(''):'<p class="mut">مفيش غياب في اليوم ده.</p>')+grpBlock()+'<p class="mut">سجّل الحضور الأول. أي طالب مش متعلّم جنبه صح بيتعتبر غايب.</p></div>'}
-let eg={};
-function joinCards(){const by={};(D.avail||[]).forEach(t=>{const k=(t.subject||'').trim()||'مواد أخرى';(by[k]=by[k]||[]).push(t)});
- return '<div class="card"><h2>انضم بكود المدرس</h2><div class="row"><input id="jc" placeholder="كود المدرس"><button class="b" onclick="run(()=>api(\'join\',{json:{code:$(\'jc\').value.trim()}}).then(r=>say(\'اتبعت طلبك للمدرس \'+r.teacher+\'. هيظهر لك بعد ما يوافق.\')))">انضم</button></div></div>'
- +((D.pending||[]).length?'<div class="card"><h2>في انتظار موافقة المدرس</h2>'+D.pending.map(t=>'<div class="item"><span>'+esc(t.name)+' <span class="mut">'+esc(t.subject)+'</span></span></div>').join('')+'</div>':'')
- +'<div class="card"><h2>المدرسين حسب المادة</h2>'+(Object.keys(by).map(k=>'<details style="padding:6px 0;border-top:1px solid var(--line)"><summary style="cursor:pointer;font-weight:600">'+esc(k)+' <span class="mut">('+by[k].length+')</span></summary>'+by[k].map(t=>'<div class="item"><span>'+esc(t.name)+'</span><button class="g" onclick="run(()=>api(\'enroll\',{json:{teacher_id:\''+t.id+'\'}}).then(r=>say(\'اتبعت طلبك للمدرس \'+r.teacher+\'.\')))">اطلب الانضمام</button></div>').join('')+'</details>').join('')||'<p class="mut">مفيش مدرسين متاحين دلوقتي.</p>')+'</div>'}
-V.join=()=>{const t=D.teacher,R=D.requests||[];
- return '<div class="card"><h2>كود الانضمام بتاعك</h2><p><code>'+esc(t.join_code)+'</code></p><p class="mut">اديه لطلابك في الحصة أو في جروب الواتس. الطالب يسجّل حساب ويكتب الكود، وطلبه بيظهر عندك هنا.</p><a class="g" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('سجّل في حصتك واكتب كود الانضمام '+t.join_code+' عشان تنضم لمجموعتي.')+'">ابعت الكود على واتساب</a>'+(t.code?'<p class="mut">كود ربطك بسنتر (ادّيه لمسؤول السنتر بس): <code>'+esc(t.code)+'</code></p>':'')+'</div>'
- +'<div class="card"><h2>طلبات الانضمام ('+R.length+')</h2>'+(R.map(r=>'<div class="item"><span>'+esc(r.name)+' <span class="mut">'+esc(r.year)+'</span></span><span><button class="b" onclick="dec2(\''+r.id+'\',1)">قبول</button> <button class="g" onclick="dec2(\''+r.id+'\',0)">رفض</button></span></div>').join('')||'<p class="mut">مفيش طلبات منتظرة.</p>')+'</div>'
- +'<div class="card"><h2>إضافة طالب برقم موبايله</h2><div class="row"><input id="ap" inputmode="tel" placeholder="رقم الطالب اللي سجّل بيه"><button class="b" onclick="run(()=>api(\'addstudent\',{json:{phone:$(\'ap\').value.trim()}}))">إضافة</button></div><p class="mut">لو الطالب عنده حساب بيتضاف على طول. ولو مالوش، ابعتله الكود وخليه يسجّل.</p></div>'};
-const dec2=(id,ok)=>run(()=>api('requests/decide',{json:{student_id:id,ok:!!ok}}));
-const grpTxt=(g,ab)=>'ولي الأمر الكريم، الطلاب الغايبين عن حصة '+(D.teacher.subject||'')+' مع '+D.teacher.name+' يوم '+day+' (مجموعة '+g.name+'):\n'+ab.map((s,i)=>(i+1)+'. '+s.name).join('\n');
-function cpG(gid){const g=D.groups.find(x=>x.id===gid),ab=D.students.filter(s=>g.members.includes(s.id)&&!s.present);
- if(navigator.clipboard){navigator.clipboard.writeText(grpTxt(g,ab)).catch(()=>{});say('الرسالة اتنسخت. الصقها في الجروب وادوس إرسال.')}else say('النسخ مش متاح هنا. استخدم زر "اختار الجروب" بدل كده.')}
-function grpBlock(){const gs=(D.groups||[]).filter(g=>g.members.length);if(!gs.length)return '';
- return '<h2 style="margin-top:14px">للمجموعات (رسالة واحدة في الجروب)</h2>'+gs.map(g=>{const ab=D.students.filter(s=>g.members.includes(s.id)&&!s.present);
-  if(!ab.length)return '<div class="item"><span>'+esc(g.name)+'</span><span class="ok">كلهم حاضرين</span></div>';
-  return '<div class="item"><span>'+esc(g.name)+' <span class="mut">'+ab.length+' غايب</span></span><span>'+(g.link?'<a class="g" target="_blank" rel="noopener" href="'+esc(g.link)+'" onclick="cpG(\''+g.id+'\')">انسخ وافتح الجروب</a> ':'')+'<a class="g" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(grpTxt(g,ab))+'">اختار الجروب</a></span></div>'}).join('')}
-V.groups=()=>{const g=eg,GS=D.groups||[];
- return '<div class="card"><h2>'+(g.id?'تعديل مجموعة':'مجموعة جديدة')+'</h2><div class="row"><input id="gn" placeholder="اسم المجموعة (مثلًا تالتة ثانوي سبت وثلاثاء)" value="'+esc(g.name||'')+'"></div><div class="row"><input id="gl" placeholder="لينك جروب الواتساب (اختياري)" value="'+esc(g.link||'')+'"></div><p class="mut">الطلاب في المجموعة:</p>'
- +(D.students.map(s=>'<label class="item"><span>'+esc(s.name)+' <span class="mut">'+esc(s.year)+'</span></span><input type="checkbox" class="gm" style="flex:none;width:22px;height:22px" value="'+s.id+'" '+((g.members||[]).includes(s.id)?'checked':'')+'></label>').join('')||'<p class="mut">لسه مفيش طلاب مشتركين معاك.</p>')
- +'<div class="row"><button class="b" onclick="saveG()">حفظ</button>'+(g.id?'<button class="g" onclick="eg={};draw()">إلغاء</button>':'')+'</div></div><div class="card"><h2>مجموعاتك</h2>'
- +(GS.map(x=>'<div class="item"><span>'+esc(x.name)+' <span class="mut">'+x.members.length+' طالب'+(x.link?' - مربوطة بجروب':'')+'</span></span><span><button class="g" onclick="eg=D.groups.find(y=>y.id===\''+x.id+'\');draw()">تعديل</button> <button class="g" onclick="if(confirm(\'حذف المجموعة؟\'))run(()=>api(\'groups/'+x.id+'\',{method:\'DELETE\'}))">حذف</button></span></div>').join('')||'<p class="mut">لسه مفيش مجموعات.</p>')+'</div>'};
-function saveG(){const ms=[...document.querySelectorAll('.gm:checked')].map(c=>c.value);run(async()=>{await api('groups',{json:{id:eg.id,name:$('gn').value,link:$('gl').value,members:ms}});eg={}})}
-{const _m=V.mine;V.mine=()=>_m()+absCard()}
+var GRADES=['4 ابتدائي','5 ابتدائي','6 ابتدائي','1 إعدادي','2 إعدادي','3 إعدادي','1 ثانوي','2 ثانوي','3 ثانوي'];
+var API='https://centers-db.on2006ar.workers.dev';
+var app=document.getElementById('app'),token=localStorage.getItem('t')||'',me,day=new Date().toLocaleDateString('en-CA'),grp=0,board,DAYS=['السبت','الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة'];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function api(p,b,raw){return fetch(API+'/api/'+p,{method:b?'POST':'GET',headers:{'x-token':token},body:raw?b:b&&JSON.stringify(b)}).catch(function(){var m='مش قادر أوصل للسيرفر: '+API+' (اتأكد إن centers-db.js معمول له Deploy)';alert(m);throw m}).then(function(r){return r.json().catch(function(){var m='السيرفر رد رد غلط (كود '+r.status+'). الكود اللي على الرابط ده مش centers-db.js';alert(m);throw m}).then(function(d){if(!r.ok){alert(d.error);throw d}return d})})}
+function link(p,t,l){return '<a class="b" target="_blank" href="https://wa.me/'+(p?'2'+p:'')+'?text='+encodeURIComponent(t)+'">'+l+'</a>'}
+function field(i,h,t,v){return '<input class="w" id="'+i+'" placeholder="'+h+'" type="'+(t||'text')+'" value="'+esc(v)+'">'}
+function btn(f,l,c){return '<button class="'+(c||'')+'" onclick="'+f+'">'+l+'</button>'}
+function card(h){return '<div class="r">'+h+'</div>'}
+function login(reg){$('hero').hidden=false;$('nav').innerHTML='';var f=field('phone','رقم الموبايل','tel')+field('pass',reg?'اختار كلمة سر (6 حروف أو أرقام على الأقل)':'كلمة السر','password');
+app.innerHTML=reg?'<h3>حساب جديد</h3><select class="w" id="role" onchange="$(\'parent\').hidden=this.value!==\'student\';$(\'subject\').hidden=this.value!==\'teacher\'"><option value="student">طالب</option><option value="teacher">مدرس</option><option value="center">سنتر</option></select>'+field('name','الاسم')+field('subject','مادتك').replace('<input','<input hidden')+f+field('parent','رقم ولي الأمر','tel')+btn("enter('register')",'اعمل الحساب','w')+btn('login()','عندي حساب، دخول','w'):'<h3>دخول (طالب، مدرس، سنتر)</h3>'+f+btn("enter('login')",'دخول','w')+btn('login(true)','اعمل حساب جديد','w')}
+function enter(p){var b={};['phone','pass','role','name','parent','subject'].forEach(function(k){b[k]=$(k)?$(k).value:''});api(p,b).then(function(d){token=d.token;localStorage.setItem('t',token);start()})}
+function quit(){localStorage.removeItem('t');location.reload()}
+var TABS={student:[['مواعيدي',times],['PDF',pdfs],['الغياب',absence],['حسابي',account]],teacher:[['المجموعات',groups],['PDF',myFiles],['حسابي',account]],center:[['المدرسين',center],['حسابي',account]]};
+function go(i){TABS[me.role][i][1]();[].forEach.call($('nav').children,function(b,j){b.className=i===j?'on':''})}
+function start(){if(!token)return login();api('me').then(function(d){me=d;$('hero').hidden=true;$('out').innerHTML=esc(me.name)+' '+btn('quit()','خروج');$('nav').innerHTML=TABS[me.role].map(function(t,i){return btn('go('+i+')',t[0])}).join('');go(0)}).catch(function(){token='';login()})}
 
-function draw2(){const r=$('r').value;$('ex').innerHTML=r==='student'?'<select id="y">'+YEARS.map(y=>'<option>'+y+'</option>').join('')+'</select><input id="pp" inputmode="tel" placeholder="موبايل ولي الأمر">':r==='teacher'?'<input id="c" placeholder="كود السنتر (لو تابع لسنتر)"><input id="sj" list="sjl" placeholder="المادة">':''}
-async function auth(){try{say('');const g=i=>$(i)?$(i).value.trim():'';const s=mode==='signup';
- const j=s?{role:g('r'),name:g('n'),phone:g('p'),password:$('w').value,year:g('y'),parent_phone:g('pp'),code:g('c'),subject:g('sj')}:{phone:g('p'),password:$('w').value};
- const r=await api(s?'signup':'login',{json:j});if(!r||!r.token)throw new Error('تعذر الدخول. حاول تاني.');tok=r.token;localStorage.setItem('tok',tok);await load()}catch(e){say(e.message)}}
-const pay=(sid,tid,v)=>run(()=>api('pay',{json:{student_id:sid,teacher_id:tid,paid:!!v}}));
-function upl(){const f=$('ff').files[0];if(!f)return say('اختار ملف PDF.');run(()=>{const fd=new FormData();fd.append('file',f);return api('files',{body:fd})})}
-async function openF(id){try{const r=await api('files/'+id);const b=await r.blob();window.open(URL.createObjectURL(b),'_blank')}catch(e){say(e.message)}}
-load().then(()=>{if($('r'))draw2()});
-const _d=draw;draw=function(){_d();if($('r'))draw2()};
-</script></body></html>
+function account(){var h=card('<b>'+esc(me.name)+'</b><br>'+me.phone+'<br>الباقة: '+(me.role==='student'?'حساب الطالب مجاني':['المجانية','الفضية','الذهبية','الماسية'][me.level]));
+if(me.role==='teacher')h+=card('كودك للسنتر: <b>'+esc(me.code)+'</b>')+field('subject','مادتك','text',me.subject)+'<p>الصفوف اللي بتدرّسها:</p>'+GRADES.map(function(g){return '<label class="m">'+g+' <input type="checkbox" class="gr" value="'+g+'"'+(me.grades.split('، ').indexOf(g)>-1?' checked':'')+'></label>'}).join('')+btn('setProfile()','حفظ المادة والصفوف','w');
+if(me.role!=='student'){var c=me.role==='center',p=c?[500,900,1500]:[100,200,350];
+h+='<h3>الباقات</h3>'+card('<b>المجانية: 0 جنيه</b><br>'+(c?'أي عدد مدرسين، وكل مدرس ':'')+'4 طلاب في المجموعة و5 ملفات PDF')+[['الفضية','25 طالب في المجموعة و30 ملف PDF'],['الذهبية','60 طالب في المجموعة و100 ملف PDF'],['الماسية','طلاب وملفات من غير حد']].map(function(x,i){return card('<b>'+x[0]+': '+p[i]+' جنيه في الشهر</b><br>'+(c?'لكل مدرس في السنتر: ':'')+x[1]+'<br>السنة الدراسية: '+p[i]*10+' جنيه (شهر هدية)<br>'+btn('subscribe(\''+x[0]+'\','+p[i]+',\'شهر\')','اشترك شهر')+' '+btn('subscribe(\''+x[0]+'\','+p[i]*10+',\'سنة دراسية\')','اشترك سنة'))}).join('')+'<div id="paybox"></div>'}
+app.innerHTML=h}
+function subscribe(plan,amt,period){var n=me.cash,ok=/^01\d{9}$/.test(n);
+$('paybox').innerHTML=card(!ok?'رقم التحويل لسه مش متظبط، كلم المسؤول':'<b>الباقة '+plan+' ('+period+'): '+amt+' جنيه</b><br>حوّل على: <b>'+esc(n)+'</b><br>'+btn('copyNum()','انسخ الرقم')+'<a class="b" href="tel:*9*7*'+n+'*'+amt+'%23">حوّل بفودافون كاش</a>'+(me.instapay.indexOf('https://')===0?'<a class="b" target="_blank" href="'+esc(me.instapay)+'">حوّل بإنستاباي</a>':'<br>أو من إنستاباي: اختار التحويل لمحفظة موبايل واكتب الرقم.')+'<br>بعد التحويل:<br>'+link(n,'حولت '+amt+' جنيه لباقة '+plan+' ('+period+'). رقم حسابي: '+me.phone,'ابعت تأكيد على واتساب'));
+$('paybox').scrollIntoView()}
+function copyNum(){navigator.clipboard.writeText(me.cash).then(function(){alert('الرقم اتنسخ')})}
+function setProfile(){var s=$('subject').value,g=[].filter.call(document.querySelectorAll('.gr'),function(c){return c.checked}).map(function(c){return c.value}).join('، ');api('subject',{subject:s,grades:g}).then(function(){me.subject=s;me.grades=g;alert('اتحفظت')})}
+
+function mine(f){api('mine').then(f)}
+function title(t){return '<b>'+esc(t.subject||'مادة')+'</b> مع '+esc(t.name)}
+function times(){mine(function(l){app.innerHTML=field('gc','كود المجموعة')+btn('joinCode()','ادخل المجموعة','w')+field('tp','أو رقم المدرس','tel')+btn('join()','ابعت طلب انضمام','w')+l.map(function(t){return card(title(t)+'<br>'+(!t.ok?'مستني الموافقة':t.grp?esc(t.grp)+': '+esc(t.days)+' '+esc(t.time):'لسه ما اتحددتش مجموعة'))}).join('')})}
+function joinCode(){api('joincode',{code:$('gc').value}).then(times)}
+function join(){api('join',{phone:$('tp').value}).then(times)}
+function absence(){mine(function(l){app.innerHTML=l.filter(function(t){return t.ok}).map(function(t){return card(title(t)+'<br>حضرت '+t.came+' وغبت '+(t.total-t.came)+(t.absent?'<br>أيام الغياب: '+esc(t.absent):''))}).join('')||'لسه مفيش مواد'})}
+function pdfs(){mine(function(l){var ok=l.filter(function(t){return t.ok});app.innerHTML=ok.map(function(t){return card(title(t)+'<div id="f'+t.id+'"></div>')}).join('')||'لسه مفيش مواد';ok.forEach(function(t){files(t.id,'f'+t.id)})})}
+function files(t,el){api('files?t='+t).then(function(l){$(el).innerHTML=l.map(function(k){return '<button class="w" data-k="'+esc(k)+'" onclick="openFile(this.dataset.k)">'+esc(k.split('/').pop())+'</button>'}).join('')||'مفيش ملفات'})}
+function openFile(k){fetch(API+'/api/file?k='+encodeURIComponent(k),{headers:{'x-token':token}}).then(function(r){return r.blob()}).then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=k.split('/').pop();a.click()})}
+function myFiles(){api('board?day='+day).then(function(d){if(!d.groups.length){app.innerHTML=card('اعمل مجموعة الأول من تبويب المجموعات');return}
+app.innerHTML='<h3>ارفع PDF لمجموعة</h3><select class="w" id="ug"><option value="">اختار المجموعة</option>'+d.groups.map(function(g){return '<option value="'+g.id+'">'+esc(g.name)+'</option>'}).join('')+'</select><input class="w" type="file" id="pf" accept="application/pdf">'+btn('upload()','ارفع الـPDF','w')+'<div id="f"></div>';
+api('files?t='+me.id).then(function(l){var all=d.groups.concat([{id:0,name:'ملفات لكل المجموعات'}]);$('f').innerHTML=all.map(function(g){var mineK=l.filter(function(k){var m=k.match(/\/g(\d+)\//);return (m?+m[1]:0)===g.id});return mineK.length?card('<b>'+esc(g.name)+'</b>'+mineK.map(function(k){return '<button class="w" data-k="'+esc(k)+'" onclick="openFile(this.dataset.k)">'+esc(k.split('/').pop())+'</button>'}).join('')):''}).join('')})})}
+function upload(){var f=$('pf').files[0],g=$('ug').value;if(!g||!f){alert('اختار المجموعة والملف');return}api('upload?group='+g+'&name='+encodeURIComponent(f.name),f,true).then(function(){alert('اترفع');myFiles()})}
+
+function months(){var d=new Date(),y=d.getMonth()>=6?d.getFullYear():d.getFullYear()-1,a=[];for(var i=0;i<11;i++){var x=new Date(y,7+i,1);a.push([x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2),x.getMonth()+1])}return a}
+function groups(){api('board?day='+day).then(function(d){board=d;var ok=d.students.filter(function(s){return s.ok}),list=ok.filter(function(s){return (s.grp||0)===grp}),g=d.groups.filter(function(x){return x.id===grp})[0];
+var h=d.students.filter(function(s){return !s.ok}).map(function(s){return card('طلب انضمام: '+esc(s.name)+' '+btn('accept('+s.id+')','قبول'))}).join('');
+h+='<select class="w" onchange="grp=+this.value;groups()"><option value="0">طلاب من غير مجموعة</option>'+d.groups.map(function(x){return '<option value="'+x.id+'"'+(x.id===grp?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>';
+h+=g?card('كود المجموعة: <b>'+g.code+'</b><br>'+esc(g.days)+' '+esc(g.time)+'<br>الطلاب: '+list.length+(me.level<3?' من '+me.limit:'')):card('وزّع الطلاب على مجموعة عشان تعلّم الغياب');
+if(g)h+=field('sp','رقم موبايل الطالب','tel')+btn('addToGroup()','+ أضف طالب للمجموعة','w');
+h+='<input type="date" value="'+day+'" onchange="day=this.value;groups()">';
+h+=list.map(function(s){var paid=d.pay.filter(function(p){return p.student===s.id}).map(function(p){return p.month});
+return card('<label><input type="checkbox"'+(grp?' data-id="'+s.id+'"':' disabled')+(s.present?' checked':'')+'> <b>'+esc(s.name)+'</b></label> (غاب '+(s.total-s.came)+')<br>'+(s.present===0?link(s.parent,s.name+' غاب عن حصة يوم '+day,'ابعت لولي الأمر'):'')+link(s.parent,'تقرير '+s.name+': حضر '+s.came+' من '+s.total+' حصة. الشهور المدفوعة: '+(paid.map(function(m){return +m.slice(5)}).join('، ')||'لا يوجد'),'تقرير')+'<select onchange="move('+s.id+',+this.value)"><option value="0">من غير مجموعة</option>'+d.groups.map(function(x){return '<option value="'+x.id+'"'+(x.id===grp?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select><details><summary>المصاريف</summary>'+months().map(function(m){return '<label class="m">شهر '+m[1]+' <input type="checkbox" onchange="pay('+s.id+',\''+m[0]+'\',this.checked)"'+(paid.indexOf(m[0])>-1?' checked':'')+'></label>'}).join('')+'</details>')}).join('');
+var abs=list.filter(function(s){return s.present===0}).map(function(s){return s.name});
+h+=btn('save()','حفظ الغياب','w')+(abs.length?link('','غياب يوم '+day+':\n'+abs.join('\n'),'ابعت الغياب للجروب'):'');
+h+='<details><summary>مجموعة جديدة</summary>'+'<select class="w" id="gg">'+(me.grades?me.grades.split('، '):GRADES).map(function(x){return '<option>'+x+'</option>'}).join('')+'</select>'+field('gn','اسم المجموعة')+DAYS.map(function(n){return '<label class="m">'+n+' <input type="checkbox" class="dy" value="'+n+'"></label>'}).join('')+field('gt','الساعة','time')+btn('addGroup()','أضف المجموعة','w')+'</details>';app.innerHTML=h})}
+function addToGroup(){api('add',{phone:$('sp').value,group:grp}).then(groups)}
+function accept(id){api('accept',{id:id}).then(groups)}
+function move(id,g){api('member',{id:id,group:g}).then(groups)}
+function addGroup(){var days=[].filter.call(document.querySelectorAll('.dy'),function(c){return c.checked}).map(function(c){return c.value});api('group',{name:$('gg').value+' - '+$('gn').value,days:days.join('، '),time:$('gt').value}).then(function(d){grp=d.id;groups()})}
+function save(){var l=[].map.call(document.querySelectorAll('[data-id]'),function(c){return {id:+c.dataset.id,present:c.checked}});api('attend',{day:day,list:l}).then(groups)}
+function pay(id,m,v){api('pay',{id:id,month:m,paid:v}).then(groups)}
+
+function center(){api('center').then(function(l){app.innerHTML=field('code','كود المدرس')+btn('addTeacher()','اربط المدرس','w')+l.map(function(t){return card(title(t)+' ('+t.n+' طالب)'+field('s'+t.id,'رقم الطالب','tel')+btn('addStudent('+t.id+')','أضف الطالب'))}).join('')})}
+function addTeacher(){api('addteacher',{code:$('code').value}).then(center)}
+function addStudent(t){api('addstudent',{teacher:t,phone:$('s'+t).value}).then(center)}
+start();
+</script>
+</html>
